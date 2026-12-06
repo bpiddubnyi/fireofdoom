@@ -2,7 +2,7 @@ package main
 
 import (
 	"log"
-	v2 "math/rand/v2"
+	"math/rand/v2"
 	"time"
 
 	"github.com/Zyko0/go-sdl3/bin/binsdl"
@@ -117,7 +117,7 @@ func main() {
 	}
 
 	wind := 0
-	cooldown := 1 // stretches the cooling curve: bigger = taller fire
+	cooldown := 1
 	debug := false
 	fullscreen := false
 
@@ -156,8 +156,6 @@ func main() {
 			}
 		}
 
-		// The picture only changes once per step, so sleep until the next
-		// one instead of redrawing the same frame at the display refresh rate.
 		if d := time.Until(lastStep.Add(step)); d > 0 {
 			time.Sleep(d)
 			return nil
@@ -169,7 +167,7 @@ func main() {
 
 		for y := range sizeY - 1 {
 			for x := range sizeX {
-				r := v2.Uint64()               // one random number per pixel, split into bits
+				r := rand.Uint64()             // one random number per pixel, split into bits
 				w := bounded(uint32(r), 3) - 1 // jitter: -1, 0, +1
 				if wind > 0 {
 					w += bounded(uint32(r>>32), wind)
