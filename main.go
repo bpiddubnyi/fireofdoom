@@ -13,7 +13,7 @@ const (
 	maxWind = 32
 
 	sizeX = 320
-	sizeY = 100
+	sizeY = 200
 
 	scale = 4 // window size multiplier
 )
@@ -60,6 +60,7 @@ func main() {
 	wind := 4
 	height := 2
 	debug := false
+	fullscreen := false
 
 	if err = sdl.RunLoop(func() error {
 		var event sdl.Event
@@ -80,11 +81,17 @@ func main() {
 					height = min(height+1, maxTemp)
 				case sdl.K_D:
 					debug = !debug
+				case sdl.K_F:
+					fullscreen = !fullscreen
+					_ = win.SetFullscreen(fullscreen)
 				case sdl.K_Q:
 					return sdl.EndLoop
 				}
 			}
 		}
+
+		_ = rnd.SetDrawColor(0, 0, 0, 255)
+		_ = rnd.Clear()
 
 		for y := 0; y < sizeY-1; y++ {
 			for x := 0; x < sizeX; x++ {
